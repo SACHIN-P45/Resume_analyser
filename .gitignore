@@ -1,0 +1,33 @@
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database
+instance/
+*.sqlite
+*.db
+
+# Uploads
+uploads/
+*.pdf
+*.docx
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs and Temp files
+app.log
+server.log
+output.txt
+nul
+temp_*.txt
+*.tmp

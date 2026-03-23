@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resume Analyzer Pro – Upload and analyze your resume to get AI-powered insights, scores, and improvement suggestions.">
+    <title>Resume Analyzer Pro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Animated BG -->
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+    <div class="bg-orb orb3"></div>
+
+    <!-- App Wrapper -->
+    <div class="app-wrapper">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Resume Analyzer Pro</h1>
+                        <span>AI-powered resume insights</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-btn" id="themeToggle" title="Toggle theme">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    <div class="status-dot" id="statusDot" title="API Status">
+                        <span></span> Online
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Navigation Tabs -->
+            <nav class="tab-nav">
+                <div class="tab-nav-inner">
+                    <button class="tab-btn active" data-tab="upload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Upload</span>
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </button>
+                    <button class="tab-btn" data-tab="stats">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Analytics</span>
+                    </button>
+                    <button class="tab-btn" data-tab="compare">
+                        <i class="fas fa-balance-scale"></i>
+                        <span>Compare</span>
+                    </button>
+                    <div class="tab-indicator" id="tabIndicator"></div>
+                </div>
+            </nav>
+
+            <!-- ===== UPLOAD TAB ===== -->
+            <section id="upload" class="tab-section active">
+                <div class="section-grid">
+
+                    <!-- Upload Card -->
+                    <div class="glass-card upload-card">
+                        <div class="card-hd">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h2>Upload Your Resume</h2>
+                        </div>
+
+                        <!-- Drop Zone -->
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-ring"></div>
+                            <div class="drop-zone-content">
+                                <div class="drop-icon">
+                                    <i class="fas fa-file-upload"></i>
+                                </div>
+                                <h3>Drop your resume here</h3>
+                                <p>or <span class="browse-link">click to browse</span></p>
+                                <div class="file-type-pills">
+                                    <span class="file-pill">PDF</span>
+                                    <span class="file-pill">DOCX</span>
+                                    <span class="file-pill">TXT</span>
+                                </div>
+                            </div>
+                            <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden>
+                        </div>
+
+                        <!-- Upload Form (hidden initially) -->
+                        <div id="uploadForm" class="upload-form" style="display:none;">
+                            <div class="file-preview">
+                                <div class="file-preview-icon">
+                                    <i class="fas fa-file-alt" id="fileTypeIcon"></i>
+                                </div>
+                                <div class="file-preview-info">
+                                    <strong id="selectedFileName">filename.pdf</strong>
+                                    <small id="selectedFileSize">0 KB</small>
+                                </div>
+                                <button class="remove-file-btn" id="removeFile" title="Remove file">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="candidateName">
+                                    <i class="fas fa-user"></i> Candidate Name <span class="optional">(optional)</span>
+                                </label>
+                                <input type="text" id="candidateName" placeholder="e.g. John Doe" autocomplete="off">
+                            </div>
+
+                            <button class="analyze-btn" id="uploadBtn">
+                                <span class="btn-text"><i class="fas fa-magic"></i> Analyze Resume</span>
+                                <span class="btn-loader" style="display:none;">
+                                    <span class="spinner"></span> Analyzing...
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="side-cards">
+                        <div class="glass-card how-it-works">
+                            <div class="card-hd">
+                                <i class="fas fa-info-circle"></i>
+                                <h2>How It Works</h2>
+                            </div>
+                            <ul class="steps-list">
+                                <li>
+                                    <div class="step-num">1</div>
+                                    <span>Upload your resume (PDF, DOCX, or TXT)</span>
+                                </li>
+                                <li>
+                                    <div class="step-num">2</div>
+                                    <span>AI analyzes content, skills &amp; structure</span>
+                                </li>
+                                <li>
+                                    <div class="step-num">3</div>
+                                    <span>Get detailed score &amp; improvement tips</span>
+                                </li>
+                                <li>
+                                    <div class="step-num">4</div>
+                                    <span>Track your progress over time</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card scoring-card">
+                            <div class="card-hd">
+                                <i class="fas fa-star"></i>
+                                <h2>Scoring Criteria</h2>
+                            </div>
+                            <div class="criteria-list">
+                                <div class="criteria-item">
+                                    <span class="criteria-name"><i class="fas fa-envelope"></i> Contact Info</span>
+                                    <span class="criteria-pts">20 pts</span>
+                                </div>
+                                <div class="criteria-item">
+                                    <span class="criteria-name"><i class="fas fa-code"></i> Skills</span>
+                                    <span class="criteria-pts">30 pts</span>
+                                </div>
+                                <div class="criteria-item">
+                                    <span class="criteria-name"><i class="fas fa-graduation-cap"></i> Education</span>
+                                    <span class="criteria-pts">20 pts</span>
+                                </div>
+                                <div class="criteria-item">
+                                    <span class="criteria-name"><i class="fas fa-list"></i> Sections</span>
+                                    <span class="criteria-pts">20 pts</span>
+                                </div>
+                                <div class="criteria-item">
+                                    <span class="criteria-name"><i class="fas fa-align-left"></i> Length</span>
+                                    <span class="criteria-pts">10 pts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Result (injected by JS) -->
+                <div id="analysisResult" class="analysis-result" style="display:none;"></div>
+            </section>
+
+            <!-- ===== HISTORY TAB ===== -->
+            <section id="history" class="tab-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-history"></i>
+                        <h2>Resume History</h2>
+                    </div>
+                    <div class="section-actions">
+                        <button class="icon-btn" id="refreshHistory" title="Refresh">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="icon-btn accent" id="exportHistory" title="Export All">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div id="historyList" class="history-list">
+                    <div class="skeleton-list">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ANALYTICS TAB ===== -->
+            <section id="stats" class="tab-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-chart-pie"></i>
+                        <h2>Analytics Dashboard</h2>
+                    </div>
+                </div>
+                <div id="statsContent" class="stats-grid">
+                    <div class="skeleton-card tall"></div>
+                    <div class="skeleton-card tall"></div>
+                </div>
+            </section>
+
+            <!-- ===== COMPARE TAB ===== -->
+            <section id="compare" class="tab-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-balance-scale"></i>
+                        <h2>Compare Resumes</h2>
+                    </div>
+                </div>
+                <p class="section-sub">Select two resumes to compare their analysis side-by-side.</p>
+
+                <div class="compare-grid">
+                    <div class="glass-card">
+                        <div class="card-hd">
+                            <i class="fas fa-file"></i>
+                            <h3>Resume A</h3>
+                        </div>
+                        <div id="compareList1" class="compare-list">
+                            <p class="muted-text">Loading resumes...</p>
+                        </div>
+                    </div>
+
+                    <div class="compare-divider">
+                        <div class="compare-vs">VS</div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-hd">
+                            <i class="fas fa-file"></i>
+                            <h3>Resume B</h3>
+                        </div>
+                        <div id="compareList2" class="compare-list">
+                            <p class="muted-text">Loading resumes...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compare-action">
+                    <button class="analyze-btn" id="compareBtn" disabled>
+                        <i class="fas fa-balance-scale"></i> Compare Resumes
+                    </button>
+                </div>
+
+                <div id="comparisonResult" style="display:none;"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== DETAIL MODAL ===== -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header premium-modal-header">
+                    <h5 class="modal-title" id="detailModalLabel">
+                        <i class="fas fa-file-alt me-2"></i>Resume Details
+                    </h5>
+                    <button type="button" class="btn-close-custom" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+                <div class="modal-footer premium-modal-footer">
+                    <button type="button" class="icon-btn" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="icon-btn" id="downloadDetailBtn">
+                        <i class="fas fa-download"></i> Download File
+                    </button>
+                    <button type="button" class="icon-btn accent" id="exportDetailBtn">
+                        <i class="fas fa-file-code"></i> Export JSON
+                    </button>
+                    <button type="button" class="icon-btn danger" id="deleteDetailBtn">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
